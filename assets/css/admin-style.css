@@ -1,0 +1,395 @@
+:root {
+    --sidebar-bg: #0f172a;
+    --primary: #22c55e;
+    --bg-light: #f8fafc;
+    --text-main: #1e293b;
+    --white: #ffffff;
+}
+
+* { font-family: 'Inter', sans-serif; margin: 0; padding: 0; box-sizing: border-box; }
+body { background-color: var(--bg-light); color: var(--text-main); display: flex; min-height: 100vh; }
+
+/* SIDEBAR */
+.sidebar {
+    width: 260px; background: var(--sidebar-bg); color: var(--white);
+    padding: 30px 20px; display: flex; flex-direction: column;
+    position: fixed; height: 100vh; transition: 0.3s; z-index: 1000;
+}
+.sidebar-brand { font-weight: 700; font-size: 1.4rem; margin-bottom: 40px; color: var(--primary); letter-spacing: 1px; }
+.nav-menu { list-style: none; flex-grow: 1; }
+.nav-link {
+    text-decoration: none; color: #94a3b8; padding: 12px 15px;
+    display: flex; align-items: center; border-radius: 10px; transition: 0.3s;
+}
+.nav-link i { width: 25px; margin-right: 12px; }
+.nav-link:hover, .nav-link.active { background: rgba(34, 197, 94, 0.1); color: var(--primary); }
+.logout-link { color: #f87171; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; margin-top: auto; }
+
+/* LAYOUT CONTENT */
+.content { flex: 1; margin-left: 260px; padding: 40px; transition: 0.3s; width: calc(100% - 260px); }
+
+/* TABLES & CARDS */
+.card { background: var(--white); padding: 25px; border-radius: 16px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); border: 1px solid #f1f5f9; margin-bottom: 20px; }
+table { width: 100%; border-collapse: collapse; margin-top: 20px; background: white; }
+table th { background: #f8fafc; padding: 15px; text-align: left; color: #64748b; font-weight: 600; }
+table td { padding: 15px; border-bottom: 1px solid #f1f5f9; }
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+    .sidebar { width: 80px; padding: 30px 15px; }
+    .sidebar-brand, .nav-link span { display: none; }
+    .content { margin-left: 80px; width: calc(100% - 80px); }
+    .nav-link i { margin-right: 0; }
+}
+
+/* Layout Kartu Statistik di Dashboard */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.stat-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #f1f5f9;
+}
+
+.stat-info h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.stat-info span {
+    color: #64748b;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.stat-icon {
+    width: 50px;
+    height: 50px;
+    background: rgba(34, 197, 94, 0.1);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 1.3rem;
+}
+
+/* Styling Tooltip Sidebar */
+@media (max-width: 768px) {
+    .nav-link {
+        position: relative;
+    }
+
+    /* Membuat elemen tooltip menggunakan pseudo-element ::after */
+    .nav-link::after {
+        content: attr(data-tooltip); /* Mengambil teks dari data-tooltip */
+        position: absolute;
+        left: 110%; /* Muncul di sebelah kanan ikon */
+        top: 50%;
+        transform: translateY(-50%);
+        background: #1e293b; /* Warna gelap agar kontras */
+        color: #fff;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 12px;
+        white-space: nowrap;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: all 0.2s ease;
+        z-index: 9999;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Segitiga kecil penunjuk tooltip */
+    .nav-link::before {
+        content: '';
+        position: absolute;
+        left: 100%;
+        top: 50%;
+        transform: translateY(-50%);
+        border: 6px solid transparent;
+        border-right-color: #1e293b;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.2s ease;
+        z-index: 9999;
+    }
+
+    /* Munculkan saat hover */
+    .nav-link:hover::after,
+    .nav-link:hover::before {
+        opacity: 1;
+        visibility: visible;
+        left: calc(100% + 15px); /* Geser sedikit agar ada jarak dari sidebar */
+    }
+    
+    .nav-link:hover::before {
+        left: calc(100% + 3px);
+    }
+}
+
+/* 1. Memberikan jarak antar kotak menu */
+.nav-item {
+    margin-bottom: 8px; /* Tambahkan jarak antar item menu */
+    list-style: none;
+}
+
+/* 2. Mempertebal padding di dalam tombol menu agar lebih tinggi */
+.nav-link {
+    display: flex;
+    align-items: center;
+    padding: 14px 18px; /* Tingkatkan padding atas-bawah (14px) dan kiri-kanan (18px) */
+    text-decoration: none;
+    color: #94a3b8;
+    border-radius: 10px; /* Sudut sedikit lebih bulat agar lebih modern */
+    transition: all 0.3s ease;
+    gap: 12px; /* Jarak antara ikon dan teks */
+}
+
+/* 3. Efek saat hover agar lebih smooth */
+.nav-link:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+}
+
+/* 4. Khusus untuk Logout Link di bagian bawah */
+.logout-link {
+    margin-top: 20px; /* Memberi jarak lebih tegas dari menu terakhir */
+    padding: 14px 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1); /* Garis pembatas tipis */
+}
+
+/* Pastikan di layar kecil ikon tetap punya ruang */
+@media (max-width: 768px) {
+    .nav-item {
+        margin-bottom: 12px; /* Jarak sedikit lebih lebar di mobile agar mudah ditekan jari */
+    }
+    
+    .nav-link {
+        justify-content: center; /* Ikon tetap di tengah */
+        padding: 15px; 
+    }
+}
+
+/* --- ANIMASI & REFINEMENT --- */
+
+/* Efek Muncul Halus (Fade In Up) */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Terapkan ke elemen utama dashboard */
+.stat-card, .recent-box, .card {
+    animation: fadeInUp 0.6s ease backwards;
+}
+
+/* Delay bertingkat agar muncul satu per satu */
+.stat-card:nth-child(1) { animation-delay: 0.1s; }
+.stat-card:nth-child(2) { animation-delay: 0.2s; }
+.stat-card:nth-child(3) { animation-delay: 0.3s; }
+.stat-card:nth-child(4) { animation-delay: 0.4s; }
+.recent-box { animation-delay: 0.5s; }
+
+/* Menjaga Gambar tetap tajam (Anti-Blur) */
+img {
+    image-rendering: -webkit-optimize-contrast;
+    object-fit: cover;
+}
+
+/* Smooth Scrolling untuk seluruh halaman */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Overlay Scrollbar untuk tampilan lebih bersih (Chrome/Safari) */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Penyesuaian Mobile (Touch Friendly) */
+@media (max-width: 768px) {
+    .btn-save, .btn-update, .btn-cancel {
+        padding: 15px; /* Tombol lebih besar di HP agar mudah ditekan */
+        font-size: 1rem;
+    }
+    
+    .content {
+        padding: 20px 15px; /* Ruang lebih pas di layar sempit */
+    }
+}
+
+/* --- SIDEBAR REFINEMENT (GREEN THEME) --- */
+.sidebar {
+    width: 260px;
+    background: #0d2e0d; /* Warna hijau yang lebih gelap dari #1a5d1a untuk background utama */
+    color: #ecfdf5;
+    height: 100vh;
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.sidebar-brand {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    text-align: center;
+    padding: 20px 0;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    padding: 14px 18px;
+    color: #a7f3d0; /* Warna hijau muda pudar untuk teks default */
+    text-decoration: none;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    transition: all 0.3s ease;
+    gap: 12px;
+}
+
+/* Saat Menu Aktif atau Hover */
+.nav-link:hover, 
+.nav-link.active {
+    background: #1a5d1a; /* Warna hijau utama kamu */
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.nav-link i {
+    font-size: 1.2rem;
+    width: 25px;
+    text-align: center;
+}
+
+/* Logout Link Khusus */
+.logout-link {
+    margin-top: auto;
+    color: #fecaca;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 20px;
+}
+
+.logout-link:hover {
+    background: #7f1d1d; /* Merah gelap saat hover logout */
+    color: white;
+}
+
+/* Penyesuaian Tooltip agar senada dengan Hijau Tua */
+@media (max-width: 768px) {
+    .nav-link::after {
+        background: #1a5d1a !important;
+    }
+    .nav-link::before {
+        border-right-color: #1a5d1a !important;
+    }
+}
+
+/* --- RESPONSIVE: MINI SIDEBAR MODE --- */
+
+/* Default Desktop */
+.content {
+    margin-left: 260px;
+    padding: 30px;
+    transition: all 0.3s ease;
+}
+
+/* TABLET & MOBILE (Semua layar di bawah 992px) */
+@media (max-width: 992px) {
+    /* 1. Sidebar menciut jadi kecil */
+    .sidebar {
+        width: 80px; 
+        padding: 20px 10px;
+        align-items: center;
+    }
+
+    /* 2. Sembunyikan Logo teks & Tulisan di Menu */
+    .sidebar-brand, 
+    .nav-link span {
+        display: none; 
+    }
+
+    /* 3. Atur ulang posisi ikon agar di tengah */
+    .nav-link {
+        justify-content: center;
+        width: 50px;
+        height: 50px;
+        padding: 0;
+        margin: 5px auto;
+    }
+
+    .nav-link i {
+        margin: 0;
+        font-size: 1.3rem;
+    }
+
+    /* 4. Konten Utama bergeser mengikuti lebar sidebar kecil */
+    .content {
+        margin-left: 80px;
+        padding: 20px 15px;
+    }
+
+    /* 5. Khusus Logout di bawah */
+    .logout-link {
+        width: 50px;
+        height: 50px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0 auto;
+        border-top: none;
+        padding: 0;
+    }
+
+    /* 6. Optimasi Card Statistik di HP agar pas */
+    .stats-grid {
+        grid-template-columns: 1fr; /* Card bertumpuk vertikal */
+        gap: 15px;
+    }
+
+    .stat-card {
+        padding: 20px;
+    }
+
+    /* Memastikan judul dashboard tidak kepotong */
+    .header-title h1 {
+        font-size: 1.5rem;
+    }
+}
